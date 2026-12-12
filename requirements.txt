@@ -33,6 +33,7 @@ PyYAML>=6.0
 # Testing / quality
 pytest>=8.0
 pytest-asyncio>=0.23
+Pillow>=10.0
 
 # Terminal UI framework (holographic HUD + MoonTerminalApp).
 # Imported at module import time by app/terminal/ui.py.

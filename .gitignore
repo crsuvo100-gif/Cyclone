@@ -140,3 +140,6 @@ data/agents/staging/**/*.db
 
 # ── Generated agent probe outputs ──
 data/agents/agent_registry/*_from_raw_telemetry_*.json
+
+# Broken vendored symlink (build-time artifact)
+moon/libnode/libnode.so.115
