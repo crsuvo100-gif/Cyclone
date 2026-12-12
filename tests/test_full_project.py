@@ -13,6 +13,8 @@ Run with: pytest tests/
 import asyncio
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -51,7 +53,7 @@ class TestPhase1Connector(unittest.TestCase):
     def test_phase1_compiles(self):
         import subprocess
         result = subprocess.run(
-            ["/home/meow/Projects/MOON/.venv/bin/python", "-m", "py_compile",
+            [sys.executable, "-m", "py_compile",
              str(self.connector_dir / "__init__.py"),
              str(self.connector_dir / "interface.py"),
              str(self.connector_dir / "registry.py"),
@@ -96,7 +98,7 @@ class TestPhase1Connector(unittest.TestCase):
     def test_phase2_compiles(self):
         import subprocess
         result = subprocess.run(
-            ["/home/meow/Projects/MOON/.venv/bin/python", "-m", "py_compile",
+            [sys.executable, "-m", "py_compile",
              str(self.phase2_dir / "__init__.py"),
              str(self.phase2_dir / "interface.py"),
              str(self.phase2_dir / "browser.py"),
@@ -122,7 +124,7 @@ class TestPhase1Connector(unittest.TestCase):
     def test_phase3_compiles(self):
         import subprocess
         result = subprocess.run(
-            ["/home/meow/Projects/MOON/.venv/bin/python", "-m", "py_compile",
+            [sys.executable, "-m", "py_compile",
              str(self.phase3_dir / "__init__.py"),
              str(self.phase3_dir / "interface.py"),
              str(self.phase3_dir / "feature_development.py")],
@@ -149,7 +151,7 @@ class TestPhase1Connector(unittest.TestCase):
     def test_phase4_compiles(self):
         import subprocess
         result = subprocess.run(
-            ["/home/meow/Projects/MOON/.venv/bin/python", "-m", "py_compile",
+            [sys.executable, "-m", "py_compile",
              str(self.phase4_dir / "__init__.py"),
              str(self.phase4_dir / "interface.py"),
              str(self.phase4_dir / "test_execution.py")],
@@ -175,7 +177,7 @@ class TestPhase1Connector(unittest.TestCase):
     def test_phase5_compiles(self):
         import subprocess
         result = subprocess.run(
-            ["/home/meow/Projects/MOON/.venv/bin/python", "-m", "py_compile",
+            [sys.executable, "-m", "py_compile",
              str(self.phase5_dir / "__init__.py"),
              str(self.phase5_dir / "interface.py"),
              str(self.phase5_dir / "ci_workflow.py")],

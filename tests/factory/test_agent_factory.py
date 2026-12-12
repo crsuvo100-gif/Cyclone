@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import importlib.util
 import sys
+import uuid
 
 from app.agent_factory.factory import AgentFactory
 from app.agent_factory.lifecycle import AgentLifecycle
@@ -54,14 +55,14 @@ def test_store_roundtrip(tmp_path):
 def test_factory_create_pipeline_real():
     """Real pipeline: generate -> sandbox pytest -> review -> register -> enable.
 
-    Uses a unique capability string so it exercises the genuine CREATE path
-    (the search-existing/dedupe path is covered by test_factory_reuses_existing).
+    Uses a per-run unique capability so the genuine CREATE path is exercised
+    (the search-existing/dedupe path is covered by test_factory_reuses_existing)
+    and no stale row from a previous run can short-circuit it.
     """
     f = AgentFactory()
-    cap = "analyze rust crates for unsafe usage"
+    cap = f"analyze rust crates for unsafe usage {uuid.uuid4().hex[:8]}"
     res = f.create(cap)
     assert res.success is True, res.errors
-    # Either freshly CREATED, or REUSED_EXISTING if a prior run already made it.
     assert res.status in ("CREATED", "REUSED_EXISTING"), res.status
     agents = f.list_agents()
     assert any(a["agent_id"] == res.agent_id for a in agents)
