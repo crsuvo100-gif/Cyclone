@@ -52,16 +52,14 @@ def test_store_roundtrip(tmp_path):
     assert len(s.recent_audit(5)) >= 1
 
 
-def test_factory_create_pipeline_real(tmp_path):
+def test_factory_create_pipeline_real():
     """Real pipeline: generate -> sandbox pytest -> review -> register -> enable.
 
-    Isolated store + unique capability so the test cannot inherit state from a
-    previous run or collide with the dedupe path (covered separately).
+    Uses a per-run unique capability so the genuine CREATE path is exercised
+    (the search-existing/dedupe path is covered by test_factory_reuses_existing)
+    and no stale row from a previous run can short-circuit it.
     """
-    from app.agent_factory.store import AgentStore
-
-    store = AgentStore(db_path=tmp_path / "factory.db")
-    f = AgentFactory(store=store)
+    f = AgentFactory()
     cap = f"analyze rust crates for unsafe usage {uuid.uuid4().hex[:8]}"
     res = f.create(cap)
     assert res.success is True, res.errors
