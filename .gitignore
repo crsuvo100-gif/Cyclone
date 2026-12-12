@@ -137,3 +137,6 @@ M.code-workspace
 app/logs/
 data/agents/*.db
 data/agents/staging/**/*.db
+
+# ── Generated agent probe outputs ──
+data/agents/agent_registry/*_from_raw_telemetry_*.json
