@@ -54,7 +54,7 @@ class CoreSystemImplementation(CoreSystem):
 
     @property
     def status(self) -> str:
-        return "initial" if not self._running else "running"
+        return "running" if self._running else "initial"
 
     async def initialize(self, config: dict[str, Any]) -> dict[str, Any]:
         """Initialize the core system."""
@@ -147,7 +147,11 @@ class CoreSystemManagerImplementation(CoreSystemManager):
 
     async def create_system(self, name: str, config: dict[str, Any]) -> CoreSystem:
         """Create a core system instance."""
-        system = CoreSystemImplementation(name, config)
+        system = CoreSystemImplementation(
+            system_id=name,
+            system_name=name,
+            config=config,
+        )
         return system
 
     def register_system(self, system: CoreSystem) -> str:

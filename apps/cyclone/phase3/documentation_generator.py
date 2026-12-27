@@ -89,13 +89,27 @@ class DocumentationGeneratorImplementation(DocumentationGenerator):
 
         return "".join(docs)
 
-    def generate_readme(self, project_name: str, project_version: str) -> str:
+    def generate_readme(
+        self,
+        project_info: dict[str, Any] | str,
+        project_version: str | None = None,
+    ) -> str:
         """Generate README.md content."""
-        name = project_name
-        version = project_version
-        description = f"{name} V{version} - Professional AI Agent System"
-        install = "pip install -r requirements.txt"
-        usage = "python main.py"
+        if isinstance(project_info, dict):
+            name = project_info.get("name", "Project")
+            version = project_info.get("version", "0.0.0")
+            description = project_info.get(
+                "description",
+                f"{name} V{version} - Professional AI Agent System",
+            )
+            install = project_info.get("install", "pip install -r requirements.txt")
+            usage = project_info.get("usage", "python main.py")
+        else:
+            name = project_info
+            version = project_version or "0.0.0"
+            description = f"{name} V{version} - Professional AI Agent System"
+            install = "pip install -r requirements.txt"
+            usage = "python main.py"
 
         readme = []
         readme.append("# " + name)

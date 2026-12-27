@@ -117,29 +117,57 @@ class FeatureDefinitionImplementation(FeatureDefinition):
     def feature_id(self) -> str:
         return self._feature_id
 
+    @feature_id.setter
+    def feature_id(self, value: str) -> None:
+        self._feature_id = value
+
     @property
     def name(self) -> str:
         return self._name
+
+    @name.setter
+    def name(self, value: str) -> None:
+        self._name = value
 
     @property
     def description(self) -> str:
         return self._description
 
+    @description.setter
+    def description(self, value: str) -> None:
+        self._description = value
+
     @property
     def acceptance_criteria(self) -> list[str]:
         return self._acceptance_criteria
+
+    @acceptance_criteria.setter
+    def acceptance_criteria(self, value: list[str]) -> None:
+        self._acceptance_criteria = value
 
     @property
     def complexity(self) -> str:
         return self._complexity
 
+    @complexity.setter
+    def complexity(self, value: str) -> None:
+        self._complexity = value
+
     @property
     def priority(self) -> int:
         return self._priority
 
+    @priority.setter
+    def priority(self, value: int) -> None:
+        self._priority = value
+
     @property
     def status(self) -> str:
         return self._status
+
+    @status.setter
+    def status(self, value: str) -> None:
+        self._status = value
 
     @property
     def created_at(self) -> float:
@@ -149,13 +177,25 @@ class FeatureDefinitionImplementation(FeatureDefinition):
     def tags(self) -> list[str]:
         return self._tags
 
+    @tags.setter
+    def tags(self, value: list[str]) -> None:
+        self._tags = value
+
     @property
     def details(self) -> dict[str, Any]:
         return self._details
 
+    @details.setter
+    def details(self, value: dict[str, Any]) -> None:
+        self._details = value
+
     @property
     def owner(self) -> str:
         return self._owner
+
+    @owner.setter
+    def owner(self, value: str) -> None:
+        self._owner = value
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -226,8 +266,9 @@ class ImplementationPlanImplementation(ImplementationPlan):
         self._dependencies = dependencies if dependencies is not None else []
         self._estimated_hours = estimated_hours
         self._status = status
-        self._created_at = created_at
-        self._updated_at = updated_at
+        now = datetime.now().timestamp()
+        self._created_at = created_at if created_at != 0.0 else now
+        self._updated_at = updated_at if updated_at != 0.0 else now
         self._executed_at = executed_at
         self._results = results if results is not None else {}
 
@@ -255,6 +296,10 @@ class ImplementationPlanImplementation(ImplementationPlan):
     def status(self) -> str:
         return self._status
 
+    @status.setter
+    def status(self, value: str) -> None:
+        self._status = value
+
     @property
     def created_at(self) -> float:
         return self._created_at
@@ -263,13 +308,25 @@ class ImplementationPlanImplementation(ImplementationPlan):
     def updated_at(self) -> float:
         return self._updated_at
 
+    @updated_at.setter
+    def updated_at(self, value: float) -> None:
+        self._updated_at = value
+
     @property
     def executed_at(self) -> float:
         return self._executed_at
 
+    @executed_at.setter
+    def executed_at(self, value: float) -> None:
+        self._executed_at = value
+
     @property
     def results(self) -> dict[str, Any]:
         return self._results
+
+    @results.setter
+    def results(self, value: dict[str, Any]) -> None:
+        self._results = value
 
     @property
     def steps_list(self) -> list[StepImplementation]:

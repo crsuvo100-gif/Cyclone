@@ -196,7 +196,11 @@ class DocumentationGenerator(ABC):
         ...
 
     @abstractmethod
-    async def generate_readme(self, project_info: dict[str, Any]) -> str:
+    def generate_readme(
+        self,
+        project_info: dict[str, Any] | str,
+        project_version: str | None = None,
+    ) -> str:
         """Generate README.md."""
         ...
 
@@ -215,7 +219,6 @@ class DocumentationGenerator(ABC):
         """Generate models/ directory documentation."""
         ...
 
-    @property
     @abstractmethod
     def generate_examples(self, templates: list[str]) -> str:
         """Generate examples directory."""
