@@ -129,3 +129,17 @@ home/
 ```
 
 > **Note:** `.env`, `*.key`, `*.pem`, `*.bak`, `*.tar.gz`, `*.log` and all OS/editor artefacts are excluded. Never commit secrets — keep `CYCLONE_AI_API_KEY`, `OLLAMA_BASE_URL`, `HERMES_*` in your local `.env`.
+
+# ── Runtime state / logs / databases (ephemeral, regenerate locally) ──
+.moon_sessions.json
+.moon_terminal_history.json
+M.code-workspace
+app/logs/
+data/agents/*.db
+data/agents/staging/**/*.db
+
+# ── Generated agent probe outputs ──
+data/agents/agent_registry/*_from_raw_telemetry_*.json
+
+# Broken vendored symlink (build-time artifact)
+moon/libnode/libnode.so.115

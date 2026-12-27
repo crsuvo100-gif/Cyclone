@@ -1,0 +1,29 @@
+{
+  "id": "analyze_rust_crates_for_unsafe_usage_29816916",
+  "name": "analyze_rust_crates_for_unsafe_usage_29816916",
+  "version": "1.0.0",
+  "description": "Agent for: analyze rust crates for unsafe usage 29816916",
+  "capabilities": [
+    "analyze rust crates for unsafe usage 29816916",
+    "rust",
+    "crates",
+    "unsafe",
+    "usage",
+    "29816916"
+  ],
+  "required_tools": [],
+  "permissions": [
+    "READ"
+  ],
+  "risk_level": "low",
+  "input_schema": "text",
+  "output_schema": "text",
+  "dependencies": [],
+  "status": "active",
+  "source": "factory",
+  "role_group": "",
+  "success_criteria": "overall_eval=1.0",
+  "created_at": "",
+  "updated_at": "",
+  "module_path": "/home/meow/Projects/Cyclone/data/agents/staging/analyze_rust_crates_for_unsafe_usage_29816916/gen_analyze_rust_crates_for_unsafe_usage_29816916.py"
+}

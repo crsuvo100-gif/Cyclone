@@ -38,6 +38,14 @@ class CoreSystemError(Phase3Error):
     """Raised when core system operations fail."""
 
 
+class CoreSystemInitializationError(CoreSystemError):
+    """Raised when core system initialization fails."""
+
+
+class CoreSystemOperationError(CoreSystemError):
+    """Raised when a core system operation fails."""
+
+
 class TaskDefinition(ABC):
     """Abstract task definition for feature development."""
 
@@ -188,7 +196,11 @@ class DocumentationGenerator(ABC):
         ...
 
     @abstractmethod
-    async def generate_readme(self, project_info: dict[str, Any]) -> str:
+    def generate_readme(
+        self,
+        project_info: dict[str, Any] | str,
+        project_version: str | None = None,
+    ) -> str:
         """Generate README.md."""
         ...
 
@@ -207,7 +219,6 @@ class DocumentationGenerator(ABC):
         """Generate models/ directory documentation."""
         ...
 
-    @property
     @abstractmethod
     def generate_examples(self, templates: list[str]) -> str:
         """Generate examples directory."""
@@ -259,7 +270,7 @@ class CoreSystemManager(ABC):
         ...
 
     @abstractmethod
-    async def register_system(self, system: CoreSystem) -> str:
+    def register_system(self, system: CoreSystem) -> str:
         """Register a system."""
         ...
 
@@ -276,6 +287,11 @@ class CoreSystemManager(ABC):
     @abstractmethod
     async def list_systems(self) -> list[CoreSystem]:
         """List all registered systems."""
+        ...
+
+    @abstractmethod
+    def get_all_systems(self) -> list[CoreSystem]:
+        """Get all registered systems."""
         ...
 
 

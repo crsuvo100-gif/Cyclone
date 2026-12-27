@@ -10,6 +10,10 @@ from pathlib import Path
 
 import pytest
 
+import importlib.util
+
+pytest.importorskip("mcp", reason="MCP support is optional; install the project 'mcp' extra")
+
 from app.connector.connectors import MCPConnector  # noqa: E402
 
 
